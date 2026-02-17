@@ -1,7 +1,8 @@
 package com.rbatisti.trustchain;
 
-import com.rbatisti.trustchain.steps.keys.Certificates;
-import com.rbatisti.trustchain.steps.keys.Keys;
+import com.rbatisti.trustchain.steps.Keystore;
+import com.rbatisti.trustchain.steps.Certificates;
+import com.rbatisti.trustchain.steps.Keys;
 import org.bouncycastle.jce.provider.BouncyCastleProvider;
 
 import java.security.Security;
@@ -12,6 +13,7 @@ public class Main {
 
         Keys.execute();
         Certificates.execute();
+        Keystore.execute();
 
     }
 
