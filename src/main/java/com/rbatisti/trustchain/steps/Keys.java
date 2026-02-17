@@ -1,4 +1,4 @@
-package com.rbatisti.trustchain.steps.keys;
+package com.rbatisti.trustchain.steps;
 
 import com.rbatisti.trustchain.Constants;
 import com.rbatisti.trustchain.key.KeyIOService;
