@@ -69,5 +69,11 @@ public class Constants {
     public static final char[] ROOT_PASSWORD =
             String.valueOf(ROOT_SERIAL_NUMBER).toCharArray();
 
+    public static final char[] INTERMEDIARY_PASSWORD =
+            String.valueOf(INTERMEDIARY_SERIAL_NUMBER).toCharArray();
+
+    public static final char[] USER_PASSWORD =
+            String.valueOf(USER_SERIAL_NUMBER).toCharArray();
+
 }
 

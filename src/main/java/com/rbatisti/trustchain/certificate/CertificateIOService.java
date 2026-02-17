@@ -1,6 +1,8 @@
 package com.rbatisti.trustchain.certificate;
 
 import com.rbatisti.trustchain.core.CryptoUtils;
+import org.bouncycastle.cert.X509CertificateHolder;
+import org.bouncycastle.cert.jcajce.JcaX509CertificateConverter;
 
 import java.io.IOException;
 import java.security.cert.CertificateEncodingException;
@@ -20,6 +22,22 @@ public class CertificateIOService {
             throw new RuntimeException(ex + "Encoded error");
         } catch (CertificateEncodingException e) {
             throw new RuntimeException(e + "Save error");
+        }
+
+    }
+
+    public static X509Certificate readCertificate(String path) {
+
+        byte[] content = CryptoUtils.readFile(path);
+
+        try {
+            X509CertificateHolder certificateHolder = new X509CertificateHolder(content);
+
+            JcaX509CertificateConverter converser = new JcaX509CertificateConverter();
+
+            return converser.getCertificate(certificateHolder);
+        } catch (Exception e) {
+            throw new RuntimeException(e);
         }
 
     }
