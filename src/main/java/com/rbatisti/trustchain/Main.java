@@ -14,6 +14,7 @@ public class Main {
         Certificates.execute();
         Keystore.execute();
         Signature.execute();
+        Validation.execute();
 
     }
 
