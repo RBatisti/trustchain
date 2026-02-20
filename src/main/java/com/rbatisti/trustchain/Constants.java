@@ -54,6 +54,9 @@ public class Constants {
     public static final String SIGNATURE_PATH =
             ARTIFACTS_PATH + "signatures/signature.der";
 
+    public static final String CRL_PATH =
+            ARTIFACTS_PATH + "crl/crl.pem";
+
     public static final int ROOT_SERIAL_NUMBER = 1;
     public static final int INTERMEDIARY_SERIAL_NUMBER = 2;
     public static final int USER_SERIAL_NUMBER = 1234;
