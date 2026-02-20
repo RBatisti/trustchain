@@ -13,7 +13,10 @@ public class Main {
         Keys.execute();
         Certificates.execute();
         Keystore.execute();
+        SetEmptyCRL.execute();
         Signature.execute();
+        Validation.execute();
+        Revocation.execute();
         Validation.execute();
 
     }
