@@ -25,12 +25,12 @@ public class SetEmptyCRL {
 
             List<Integer> serialsRevoked = new ArrayList<>();
 
-            RevocationService revocationService = new RevocationService();
-            X509CRL crl = revocationService.generateCRL(
+            RevocationService revocationService = new RevocationService(
                     intermediaryPrivateKey,
-                    intermediaryCertificate,
-                    serialsRevoked
+                    intermediaryCertificate
             );
+            revocationService.addRevocationSerials(serialsRevoked);
+            X509CRL crl = revocationService.generateCRL();
 
             RevocationIOService.saveCRL(crl, Constants.CRL_PATH);
         } catch (Exception e) {

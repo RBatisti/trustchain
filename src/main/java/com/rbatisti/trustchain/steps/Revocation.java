@@ -22,17 +22,20 @@ public class Revocation {
             X509Certificate intermediaryCertificate = CertificateIOService.readCertificate(
                     Constants.INTERMEDIARY_CERTIFICATE_PATH
             );
+            X509CRL crl = RevocationIOService.readCRL(Constants.CRL_PATH);
 
             List<Integer> serialsRevoked = new ArrayList<>(List.of(Constants.USER_SERIAL_NUMBER));
 
-            RevocationService revocationService = new RevocationService();
-            X509CRL crl = revocationService.generateCRL(
+            RevocationService revocationService = new RevocationService(
                     intermediaryPrivateKey,
                     intermediaryCertificate,
-                    serialsRevoked
+                    crl
             );
+            revocationService.addRevocationSerials(serialsRevoked);
 
-            RevocationIOService.saveCRL(crl, Constants.CRL_PATH);
+            X509CRL newCrl = revocationService.generateCRL();
+
+            RevocationIOService.saveCRL(newCrl, Constants.CRL_PATH);
 
         } catch (Exception e) {
             throw new RuntimeException(e);
