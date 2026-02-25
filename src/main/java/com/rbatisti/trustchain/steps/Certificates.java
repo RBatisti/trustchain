@@ -5,6 +5,8 @@ import com.rbatisti.trustchain.certificate.CertificateIOService;
 import com.rbatisti.trustchain.certificate.CertificateService;
 import com.rbatisti.trustchain.key.KeyIOService;
 
+import java.io.IOException;
+import java.security.GeneralSecurityException;
 import java.security.PrivateKey;
 import java.security.PublicKey;
 import java.security.cert.X509Certificate;
@@ -15,26 +17,21 @@ public class Certificates {
         try {
             // Read root and intermediary private key
             PrivateKey rootPrivateKey = KeyIOService.readPrivateKey(
-                    Constants.ROOT_PRIVATE_KEY_PATH,
-                    Constants.KEY_ALGORITHM
+                    Constants.ROOT_PRIVATE_KEY_PATH
             );
             PrivateKey intermediaryPrivateKey = KeyIOService.readPrivateKey(
-                    Constants.INTERMEDIARY_PRIVATE_KEY_PATH,
-                    Constants.KEY_ALGORITHM
+                    Constants.INTERMEDIARY_PRIVATE_KEY_PATH
             );
 
             // Read public keys
             PublicKey rootPublicKey = KeyIOService.readPublicKey(
-                    Constants.ROOT_PUBLIC_KEY_PATH,
-                    Constants.KEY_ALGORITHM
+                    Constants.ROOT_PUBLIC_KEY_PATH
             );
             PublicKey intermediaryPublicKey = KeyIOService.readPublicKey(
-                    Constants.INTERMEDIARY_PUBLIC_KEY_PATH,
-                    Constants.KEY_ALGORITHM
+                    Constants.INTERMEDIARY_PUBLIC_KEY_PATH
             );
             PublicKey userPublicKey = KeyIOService.readPublicKey(
-                    Constants.USER_PUBLIC_KEY_PATH,
-                    Constants.KEY_ALGORITHM
+                    Constants.USER_PUBLIC_KEY_PATH
             );
 
 
@@ -76,7 +73,7 @@ public class Certificates {
             CertificateIOService.saveCertificate(user_certificate, Constants.USER_CERTIFICATE_PATH);
 
 
-        } catch (Exception e) {
+        } catch (IOException | GeneralSecurityException e) {
             throw new RuntimeException(e);
         }
     }

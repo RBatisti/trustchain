@@ -46,8 +46,13 @@ public class SignatureService {
 
 
     private CMSTypedData prepareData(String path) {
-        byte[] content = CryptoUtils.readFile(path);
-        return new CMSProcessableByteArray(content);
+        try {
+            byte[] content = CryptoUtils.readFile(path);
+            return new CMSProcessableByteArray(content);
+
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
     }
 
     private SignerInfoGenerator prepareSignerInfo() throws OperatorCreationException, CertificateEncodingException {

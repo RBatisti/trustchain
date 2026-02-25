@@ -12,24 +12,28 @@ import java.security.cert.X509Certificate;
 
 public class Signature {
     public static void execute() {
-        X509Certificate userCertificate = CertificateIOService.readCertificate(Constants.USER_CERTIFICATE_PATH);
-
-        PrivateKey userPrivateKey = KeyIOService.readPrivateKey(
-                Constants.USER_PRIVATE_KEY_PATH,
-                Constants.KEY_ALGORITHM
-        );
-
-        SignatureService signatureService = new SignatureService(userCertificate, userPrivateKey);
-        CMSSignedData signedData = signatureService.sign(Constants.HASH_PATH);
-
         try {
-            signatureService.writeSignature(
-                    new FileOutputStream(Constants.SIGNATURE_PATH),
-                    signedData
+
+
+            X509Certificate userCertificate = CertificateIOService.readCertificate(Constants.USER_CERTIFICATE_PATH);
+
+            PrivateKey userPrivateKey = KeyIOService.readPrivateKey(
+                    Constants.USER_PRIVATE_KEY_PATH
             );
-        } catch (IOException e) {
+
+            SignatureService signatureService = new SignatureService(userCertificate, userPrivateKey);
+            CMSSignedData signedData = signatureService.sign(Constants.HASH_PATH);
+
+            try {
+                signatureService.writeSignature(
+                        new FileOutputStream(Constants.SIGNATURE_PATH),
+                        signedData
+                );
+            } catch (IOException e) {
+                throw new RuntimeException(e);
+            }
+        } catch (Exception e) {
             throw new RuntimeException(e);
         }
-
     }
 }

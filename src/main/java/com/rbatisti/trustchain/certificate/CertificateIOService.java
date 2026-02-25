@@ -28,9 +28,9 @@ public class CertificateIOService {
 
     public static X509Certificate readCertificate(String path) {
 
-        byte[] content = CryptoUtils.readFile(path);
-
         try {
+            byte[] content = CryptoUtils.readFile(path);
+
             X509CertificateHolder certificateHolder = new X509CertificateHolder(content);
 
             JcaX509CertificateConverter converser = new JcaX509CertificateConverter();

@@ -29,22 +29,13 @@ public class CryptoUtils {
     }
 
 
-    public static byte[] readFile(String path) {
+    public static byte[] readFile(String path) throws IOException{
         if (path.endsWith(".pem")) {
-            try (FileReader keyReader = new FileReader(path);
-                 PemReader pemReader = new PemReader(keyReader)) {
-
-                return pemReader.readPemObject().getContent();
-            } catch (IOException e) {
-                throw new RuntimeException(e);
-            }
+            PemReader pemReader = new PemReader(new FileReader(path));
+            return pemReader.readPemObject().getContent();
 
         } else {
-            try {
-                return Files.readAllBytes(Path.of(path));
-            } catch (IOException e) {
-                throw new RuntimeException("Erro ao ler o arquivo: " + path, e);
-            }
+            return Files.readAllBytes(Path.of(path));
         }
     }
 }

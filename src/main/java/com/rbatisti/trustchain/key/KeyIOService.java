@@ -1,14 +1,43 @@
 package com.rbatisti.trustchain.key;
 
+import com.rbatisti.trustchain.Constants;
 import com.rbatisti.trustchain.core.CryptoUtils;
 
 import java.io.IOException;
 import java.security.*;
-import java.security.spec.InvalidKeySpecException;
 import java.security.spec.PKCS8EncodedKeySpec;
 import java.security.spec.X509EncodedKeySpec;
 
+/**
+ * Utility class responsible for persisting and loading cryptographic keys.
+ * <p>
+ *     Private keys are stored using PKCS#8 encoding.
+ * </p>
+ * <p>
+ *     Public keys are stored using X.509 encoding.
+ * </p>
+ */
 public class KeyIOService {
+
+    /**
+     * Returns a {@link KeyFactory} instance configured with {@link Constants#KEY_ALGORITHM}.
+     *
+     * @return a KeyFactory for the configured algorithm
+     * @throws NoSuchAlgorithmException if the algorithm is not available
+     *                                  in the current security provider
+     */
+    private static KeyFactory getFactory() throws NoSuchAlgorithmException {
+        return KeyFactory.getInstance(Constants.KEY_ALGORITHM);
+    }
+
+    /**
+     * Saves a cryptographic key to disk.
+     *
+     * @param key  the key to be saved
+     * @param path the destination file path
+     * @throws IOException if an I/O error occurs
+     * @throws IllegalArgumentException if the key type is not supported
+     */
     public static void save(Key key, String path) throws IOException {
         String type;
         if (key instanceof PrivateKey) {
@@ -19,31 +48,47 @@ public class KeyIOService {
             throw new IllegalArgumentException("Key not supported");
         }
 
-        CryptoUtils.saveFile(type, key.getEncoded(), path);
+        byte[] encoded = key.getEncoded();
+        if (encoded == null) {
+            throw new IllegalStateException("Key encoding not supported");
+        }
+
+        CryptoUtils.saveFile(type, encoded, path);
     }
 
 
-    public static PrivateKey readPrivateKey(String caminhoChave, String algoritmo) {
-        try {
-            byte[] content = CryptoUtils.readFile(caminhoChave);
-            PKCS8EncodedKeySpec keySpec = new PKCS8EncodedKeySpec(content);
-            KeyFactory factory = KeyFactory.getInstance(algoritmo);
-            return factory.generatePrivate(keySpec);
-        } catch (Exception e) {
-            throw new RuntimeException(e);
-        }
+    /**
+     * Reads a private key from disk.
+     *
+     * @param keyPath path to the key file
+     * @return reconstructed PrivateKey
+     * @throws IOException if file reading fails
+     * @throws GeneralSecurityException if key reconstruction fails
+     */
+    public static PrivateKey readPrivateKey(String keyPath) throws GeneralSecurityException, IOException {
+
+        byte[] content = CryptoUtils.readFile(keyPath);
+        PKCS8EncodedKeySpec keySpec = new PKCS8EncodedKeySpec(content);
+        KeyFactory factory = getFactory();
+
+        return factory.generatePrivate(keySpec);
     }
 
 
-    public static PublicKey readPublicKey(String caminhoChave, String algoritmo) {
-        try {
-            byte[] content = CryptoUtils.readFile(caminhoChave);
-            X509EncodedKeySpec keySpec = new X509EncodedKeySpec(content);
-            KeyFactory factory = KeyFactory.getInstance(algoritmo);
-            return factory.generatePublic(keySpec);
+    /**
+     * Reads a public key from disk.
+     *
+     * @param keyPath path to the key file
+     * @return reconstructed PublicKey
+     * @throws IOException if file reading fails
+     * @throws GeneralSecurityException if key reconstruction fails
+     */
+    public static PublicKey readPublicKey(String keyPath) throws GeneralSecurityException, IOException {
 
-        } catch (NoSuchAlgorithmException | InvalidKeySpecException e) {
-            throw new RuntimeException(e);
-        }
+        byte[] content = CryptoUtils.readFile(keyPath);
+        X509EncodedKeySpec keySpec = new X509EncodedKeySpec(content);
+        KeyFactory factory = getFactory();
+
+        return factory.generatePublic(keySpec);
     }
 }

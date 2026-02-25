@@ -16,9 +16,9 @@ public class SetEmptyCRL {
     public static void execute() {
         try {
             PrivateKey intermediaryPrivateKey = KeyIOService.readPrivateKey(
-                    Constants.INTERMEDIARY_PRIVATE_KEY_PATH,
-                    Constants.KEY_ALGORITHM
+                    Constants.INTERMEDIARY_PRIVATE_KEY_PATH
             );
+
             X509Certificate intermediaryCertificate = CertificateIOService.readCertificate(
                     Constants.INTERMEDIARY_CERTIFICATE_PATH
             );
@@ -33,6 +33,7 @@ public class SetEmptyCRL {
             X509CRL crl = revocationService.generateCRL();
 
             RevocationIOService.saveCRL(crl, Constants.CRL_PATH);
+
         } catch (Exception e) {
             throw new RuntimeException(e);
         }

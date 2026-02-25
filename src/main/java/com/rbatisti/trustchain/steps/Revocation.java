@@ -6,6 +6,8 @@ import com.rbatisti.trustchain.key.KeyIOService;
 import com.rbatisti.trustchain.revocation.RevocationIOService;
 import com.rbatisti.trustchain.revocation.RevocationService;
 
+import java.io.IOException;
+import java.security.GeneralSecurityException;
 import java.security.PrivateKey;
 import java.security.cert.X509CRL;
 import java.security.cert.X509Certificate;
@@ -16,12 +18,13 @@ public class Revocation {
     public static void execute() {
         try {
             PrivateKey intermediaryPrivateKey = KeyIOService.readPrivateKey(
-                    Constants.INTERMEDIARY_PRIVATE_KEY_PATH,
-                    Constants.KEY_ALGORITHM
+                    Constants.INTERMEDIARY_PRIVATE_KEY_PATH
             );
+
             X509Certificate intermediaryCertificate = CertificateIOService.readCertificate(
                     Constants.INTERMEDIARY_CERTIFICATE_PATH
             );
+
             X509CRL crl = RevocationIOService.readCRL(Constants.CRL_PATH);
 
             List<Integer> serialsRevoked = new ArrayList<>(List.of(Constants.USER_SERIAL_NUMBER));
