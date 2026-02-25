@@ -1,30 +1,30 @@
 package com.rbatisti.trustchain.key;
 
-import com.rbatisti.trustchain.core.CryptoUtils;
+import com.rbatisti.trustchain.Constants;
 
-import java.io.IOException;
 import java.security.*;
 import java.security.spec.ECGenParameterSpec;
-import java.security.spec.InvalidKeySpecException;
-import java.security.spec.PKCS8EncodedKeySpec;
-import java.security.spec.X509EncodedKeySpec;
 
 public class KeyPairGeneratorService {
-
-    public static KeyPair generate(String algorithm, int keySize) {
+    /**
+     * Generates an Elliptic Curve (EC) {@link KeyPair}
+     *
+     * @param keySize the EC key size in bits (e.g., 256, 384, 521)
+     * @return a newly generated {@link KeyPair}
+     * @throws RuntimeException if the key generation fails
+     */
+    public static KeyPair generate(int keySize) {
 
         try {
-            KeyPairGenerator generator = KeyPairGenerator.getInstance(algorithm, "BC");
+            KeyPairGenerator generator = KeyPairGenerator.getInstance(Constants.KEY_ALGORITHM);
 
-            if ("EC".equals(algorithm)) {
-                ECGenParameterSpec especificacao = new ECGenParameterSpec(ECParameterResolver.curvaPorTamanho(keySize));
-                generator.initialize(especificacao, new SecureRandom());}
+            ECGenParameterSpec spec = ECParameterResolver.resolveECSpec(keySize);
+            generator.initialize(spec, new SecureRandom());
 
             return generator.generateKeyPair();
 
-        } catch (NoSuchAlgorithmException | InvalidAlgorithmParameterException | NoSuchProviderException e) {
-            throw new RuntimeException("Erro ao gerar par de chaves", e);
+        } catch (GeneralSecurityException e) {
+            throw new RuntimeException("Error generating EC keys", e);
         }
     }
-
 }
