@@ -6,13 +6,13 @@ import com.rbatisti.trustchain.key.KeyIOService;
 import com.rbatisti.trustchain.revocation.RevocationIOService;
 import com.rbatisti.trustchain.revocation.RevocationService;
 
-import java.io.IOException;
-import java.security.GeneralSecurityException;
 import java.security.PrivateKey;
 import java.security.cert.X509CRL;
+import java.security.cert.X509CRLEntry;
 import java.security.cert.X509Certificate;
-import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
 public class Revocation {
     public static void execute() {
@@ -26,8 +26,15 @@ public class Revocation {
             );
 
             X509CRL crl = RevocationIOService.readCRL(Constants.CRL_PATH);
+            Set<? extends X509CRLEntry> revokedCertificates = crl.getRevokedCertificates();
 
-            List<Integer> serialsRevoked = new ArrayList<>(List.of(Constants.USER_SERIAL_NUMBER));
+            if (revokedCertificates != null) {
+                for (X509CRLEntry entry : revokedCertificates) {
+                    System.out.println(entry.getSerialNumber());
+                }
+            }
+
+            Set<Integer> serialsRevoked = new HashSet<>(List.of(Constants.USER_SERIAL_NUMBER));
 
             RevocationService revocationService = new RevocationService(
                     intermediaryPrivateKey,

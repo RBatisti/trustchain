@@ -6,6 +6,7 @@ import org.bouncycastle.asn1.x509.CRLReason;
 import org.bouncycastle.cert.X509CRLHolder;
 import org.bouncycastle.cert.X509v2CRLBuilder;
 import org.bouncycastle.cert.jcajce.JcaX509CRLConverter;
+import org.bouncycastle.cert.jcajce.JcaX509v2CRLBuilder;
 import org.bouncycastle.operator.ContentSigner;
 import org.bouncycastle.operator.jcajce.JcaContentSignerBuilder;
 
@@ -14,15 +15,15 @@ import java.security.PrivateKey;
 import java.security.cert.X509CRL;
 import java.security.cert.X509CRLEntry;
 import java.security.cert.X509Certificate;
-import java.util.ArrayList;
-import java.util.Date;
-import java.util.List;
+import java.time.Instant;
+import java.time.temporal.ChronoUnit;
+import java.util.*;
 
 public class RevocationService {
-    private X509CRL crl;
-    private PrivateKey privateKey;
-    private X509Certificate certificate;
-    private List<Integer> revokedSerials;
+    private X509CRL existingCrl;
+    private final PrivateKey privateKey;
+    private final X509Certificate caCertificate;
+    private final Set<Integer> revokedSerials = new HashSet<>();
 
 
     public RevocationService (
@@ -30,37 +31,34 @@ public class RevocationService {
             X509Certificate acCertificate
     ) {
         this.privateKey = acPrivateKey;
-        this.certificate = acCertificate;
-        this.revokedSerials = new ArrayList<>();
+        this.caCertificate = acCertificate;
     }
 
     public RevocationService (
             PrivateKey acPrivateKey,
-            X509Certificate acCertificate,
+            X509Certificate caCertificate,
             X509CRL crl
     ) {
-        this.crl = crl;
+        this.existingCrl = crl;
         this.privateKey = acPrivateKey;
-        this.certificate = acCertificate;
-        this.revokedSerials = new ArrayList<>();
+        this.caCertificate = caCertificate;
     }
 
-    public void addRevocationSerials(List<Integer> revokedSerials) {
-        this.revokedSerials.addAll(revokedSerials);
+    public void addRevocationSerials(Set<Integer> serials) {
+        if (serials != null) {
+            this.revokedSerials.addAll(serials);
+        }
     }
 
     public X509CRL generateCRL() throws Exception {
+        Instant now = Instant.now();
+        Instant nextUpdate = now.plus(7, ChronoUnit.DAYS);
 
-        X500Name issuer = new X500Name(certificate.getSubjectX500Principal().getName());
+        JcaX509v2CRLBuilder crlBuilder = new JcaX509v2CRLBuilder(caCertificate, Date.from(now));
+        crlBuilder.setNextUpdate(Date.from(nextUpdate));
 
-        Date now = new Date();
-        Date nextUpdate = new Date(now.getTime() + 7L * 24 * 60 * 60 * 1000);
-
-        X509v2CRLBuilder crlBuilder = new X509v2CRLBuilder(issuer, now);
-        crlBuilder.setNextUpdate(nextUpdate);
-
-        if (crl != null && crl.getRevokedCertificates() != null) {
-            for (X509CRLEntry entry : crl.getRevokedCertificates()) {
+        if (existingCrl != null && existingCrl.getRevokedCertificates() != null) {
+            for (X509CRLEntry entry : existingCrl.getRevokedCertificates()) {
                 crlBuilder.addCRLEntry(
                         entry.getSerialNumber(),
                         entry.getRevocationDate(),
@@ -70,7 +68,7 @@ public class RevocationService {
         }
 
         for (int serial : revokedSerials) {
-            crlBuilder.addCRLEntry(BigInteger.valueOf(serial), now, CRLReason.privilegeWithdrawn);
+            crlBuilder.addCRLEntry(BigInteger.valueOf(serial), Date.from(now), CRLReason.privilegeWithdrawn);
         }
 
         ContentSigner signer = new JcaContentSignerBuilder(Constants.SIGNATURE_ALGORITHM).build(privateKey);
