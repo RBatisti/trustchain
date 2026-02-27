@@ -17,62 +17,64 @@ import java.util.Calendar;
 import java.util.Date;
 
 /**
- * Classe responsável por gerar certificados no padrão X.509.
- * <p>
- * Um certificado é basicamente composto por três partes, que são:
- * <ul>
- * <li>
- * Estrutura de informações do certificado;
- * </li>
- * <li>
- * Algoritmo de assinatura;
- * </li>
- * <li>
- * Valor da assinatura.
- * </li>
- * </ul>
+ * Service responsible for generating standard X.509 v3 certificates.
+ * It uses the Bouncy Castle library to assemble the certificate structure, apply extensions,
+ * and generate the cryptographic signature.
  */
 public class CertificateService {
 
+    /**
+     * Generates and signs a new X.509 certificate.
+     *
+     * @param profile          The certificate profile (ROOT_CA, INTERMEDIARY_CA, or END_ENTITY) which dictates the applied extensions.
+     * @param subjectPublicKey The public key that will be embedded into the certificate.
+     * @param issuerPrivateKey The private key of the issuing authority used to sign the certificate.
+     * @param serialNumber     The unique serial number assigned to the certificate.
+     * @param subjectName      The X.500 Distinguished Name (DN) of the entity receiving the certificate.
+     * @param issuerName       The X.500 Distinguished Name (DN) of the entity issuing the certificate.
+     * @param validityDays     The number of days from the current date that the certificate will remain valid.
+     * @return A signed {@link X509Certificate} object.
+     * @throws RuntimeException If any error occurs during the certificate building or signing process.
+     */
     public X509Certificate generateCertificate(
-            PublicKey publicKey,
-            PrivateKey caPrivateKey,
+            CertificateProfile profile,
+            PublicKey subjectPublicKey,
+            PrivateKey issuerPrivateKey,
             BigInteger serialNumber,
-            String name,
-            String caName,
-            int validity
+            String subjectName,
+            String issuerName,
+            int validityDays
     ) {
         try {
             Date startDate = new Date();
             Calendar calendar = Calendar.getInstance();
             calendar.setTime(startDate);
-            calendar.add(Calendar.DAY_OF_YEAR, validity);
+            calendar.add(Calendar.DAY_OF_YEAR, validityDays);
             Date endDate = calendar.getTime();
 
-            SubjectPublicKeyInfo keyInfo = SubjectPublicKeyInfo.getInstance(publicKey.getEncoded());
+            SubjectPublicKeyInfo keyInfo = SubjectPublicKeyInfo.getInstance(subjectPublicKey.getEncoded());
 
             X509v3CertificateBuilder builder =
                     new X509v3CertificateBuilder(
-                            new X500Name(caName),
+                            new X500Name(issuerName),
                             serialNumber,
                             startDate,
                             endDate,
-                            new X500Name(name),
+                            new X500Name(subjectName),
                             keyInfo
                     );
 
+            profile.applyExtensions(builder);
+
             ContentSigner signer = new JcaContentSignerBuilder(
-                    Constants.SIGNATURE_ALGORITHM).build(caPrivateKey);
+                    Constants.SIGNATURE_ALGORITHM).build(issuerPrivateKey);
 
             X509CertificateHolder holder = builder.build(signer);
 
             return new JcaX509CertificateConverter().getCertificate(holder);
 
         } catch (Exception e) {
-            throw new RuntimeException(e);
+            throw new RuntimeException("Failed to generate X.509 certificate", e);
         }
     }
-
-
 }
-

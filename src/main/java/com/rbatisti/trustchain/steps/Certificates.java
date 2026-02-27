@@ -2,6 +2,7 @@ package com.rbatisti.trustchain.steps;
 
 import com.rbatisti.trustchain.Constants;
 import com.rbatisti.trustchain.certificate.CertificateIOService;
+import com.rbatisti.trustchain.certificate.CertificateProfile;
 import com.rbatisti.trustchain.certificate.CertificateService;
 import com.rbatisti.trustchain.key.KeyIOService;
 
@@ -40,6 +41,7 @@ public class Certificates {
             CertificateService certificateService = new CertificateService();
 
             X509Certificate root_certificate = certificateService.generateCertificate(
+                    CertificateProfile.ROOT_CA,
                     rootPublicKey,
                     rootPrivateKey,
                     Constants.ROOT_SERIAL_NUMBER,
@@ -50,6 +52,7 @@ public class Certificates {
             CertificateIOService.saveCertificate(root_certificate, Constants.ROOT_CERTIFICATE_PATH);
 
             X509Certificate intermediary_certificate = certificateService.generateCertificate(
+                    CertificateProfile.INTERMEDIARY_CA,
                     intermediaryPublicKey,
                     rootPrivateKey,
                     Constants.INTERMEDIARY_SERIAL_NUMBER,
@@ -60,6 +63,7 @@ public class Certificates {
             CertificateIOService.saveCertificate(intermediary_certificate, Constants.INTERMEDIARY_CERTIFICATE_PATH);
 
             X509Certificate user_certificate = certificateService.generateCertificate(
+                    CertificateProfile.END_ENTITY,
                     userPublicKey,
                     intermediaryPrivateKey,
                     Constants.USER_SERIAL_NUMBER,
