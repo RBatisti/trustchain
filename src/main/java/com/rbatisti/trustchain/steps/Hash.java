@@ -11,8 +11,11 @@ public class Hash {
     public static void execute() {
 
         try {
+            HashService hashService = new HashService(Constants.HASH_ALGORITHM);
+
             byte[] content = CryptoUtils.readFile(Constants.TEXT_PATH);
-            HashService.generate(content, Constants.HASH_PATH);
+            String hash = hashService.hexHash(content);
+            CryptoUtils.saveFile(hash.getBytes(), Constants.HASH_PATH);
 
         } catch (NoSuchAlgorithmException | IOException e) {
             throw new RuntimeException(e);
