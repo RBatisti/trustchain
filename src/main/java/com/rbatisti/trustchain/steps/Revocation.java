@@ -6,10 +6,12 @@ import com.rbatisti.trustchain.key.KeyIOService;
 import com.rbatisti.trustchain.revocation.RevocationIOService;
 import com.rbatisti.trustchain.revocation.RevocationService;
 
+import java.math.BigInteger;
 import java.security.PrivateKey;
 import java.security.cert.X509CRL;
 import java.security.cert.X509CRLEntry;
 import java.security.cert.X509Certificate;
+import java.text.Bidi;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
@@ -34,7 +36,7 @@ public class Revocation {
                 }
             }
 
-            Set<Integer> serialsRevoked = new HashSet<>(List.of(Constants.USER_SERIAL_NUMBER));
+            Set<BigInteger> serialsRevoked = new HashSet<>(List.of(Constants.USER_SERIAL_NUMBER));
 
             RevocationService revocationService = new RevocationService(
                     intermediaryPrivateKey,

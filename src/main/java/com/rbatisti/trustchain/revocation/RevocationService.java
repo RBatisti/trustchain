@@ -23,7 +23,7 @@ public class RevocationService {
     private X509CRL existingCrl;
     private final PrivateKey privateKey;
     private final X509Certificate caCertificate;
-    private final Set<Integer> revokedSerials = new HashSet<>();
+    private final Set<BigInteger> revokedSerials = new HashSet<>();
 
 
     public RevocationService (
@@ -44,7 +44,7 @@ public class RevocationService {
         this.caCertificate = caCertificate;
     }
 
-    public void addRevocationSerials(Set<Integer> serials) {
+    public void addRevocationSerials(Set<BigInteger> serials) {
         if (serials != null) {
             this.revokedSerials.addAll(serials);
         }
@@ -67,8 +67,8 @@ public class RevocationService {
             }
         }
 
-        for (int serial : revokedSerials) {
-            crlBuilder.addCRLEntry(BigInteger.valueOf(serial), Date.from(now), CRLReason.privilegeWithdrawn);
+        for (BigInteger serial : revokedSerials) {
+            crlBuilder.addCRLEntry(serial, Date.from(now), CRLReason.privilegeWithdrawn);
         }
 
         ContentSigner signer = new JcaContentSignerBuilder(Constants.SIGNATURE_ALGORITHM).build(privateKey);

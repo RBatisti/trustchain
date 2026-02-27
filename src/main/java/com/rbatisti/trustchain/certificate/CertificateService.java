@@ -37,7 +37,7 @@ public class CertificateService {
     public X509Certificate generateCertificate(
             PublicKey publicKey,
             PrivateKey caPrivateKey,
-            int serialNumber,
+            BigInteger serialNumber,
             String name,
             String caName,
             int validity
@@ -54,7 +54,7 @@ public class CertificateService {
             X509v3CertificateBuilder builder =
                     new X509v3CertificateBuilder(
                             new X500Name(caName),
-                            BigInteger.valueOf(serialNumber),
+                            serialNumber,
                             startDate,
                             endDate,
                             new X500Name(name),

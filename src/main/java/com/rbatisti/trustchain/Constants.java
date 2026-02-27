@@ -1,5 +1,7 @@
 package com.rbatisti.trustchain;
 
+import java.math.BigInteger;
+
 public class Constants {
     public static final String HASH_ALGORITHM = "SHA-256";
     public static final String KEY_ALGORITHM = "EC";
@@ -57,9 +59,9 @@ public class Constants {
     public static final String CRL_PATH =
             ARTIFACTS_PATH + "crl/crl.pem";
 
-    public static final int ROOT_SERIAL_NUMBER = 1;
-    public static final int INTERMEDIARY_SERIAL_NUMBER = 2;
-    public static final int USER_SERIAL_NUMBER = 1234;
+    public static final BigInteger ROOT_SERIAL_NUMBER = BigInteger.valueOf(1);
+    public static final BigInteger INTERMEDIARY_SERIAL_NUMBER = BigInteger.valueOf(2);
+    public static final BigInteger USER_SERIAL_NUMBER = BigInteger.valueOf(1234);
 
     public static final String ROOT_ALIAS = "ROOT-CA";
     public static final String INTERMEDIARY_ALIAS = "INTERMEDIARY-CA";

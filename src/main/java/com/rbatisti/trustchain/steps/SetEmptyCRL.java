@@ -6,6 +6,7 @@ import com.rbatisti.trustchain.key.KeyIOService;
 import com.rbatisti.trustchain.revocation.RevocationIOService;
 import com.rbatisti.trustchain.revocation.RevocationService;
 
+import java.math.BigInteger;
 import java.security.PrivateKey;
 import java.security.cert.X509CRL;
 import java.security.cert.X509Certificate;
@@ -23,7 +24,7 @@ public class SetEmptyCRL {
                     Constants.INTERMEDIARY_CERTIFICATE_PATH
             );
 
-            Set<Integer> serialsRevoked = new HashSet<>();
+            Set<BigInteger> serialsRevoked = new HashSet<>();
 
             RevocationService revocationService = new RevocationService(
                     intermediaryPrivateKey,
