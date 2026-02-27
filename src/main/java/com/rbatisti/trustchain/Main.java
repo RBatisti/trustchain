@@ -17,8 +17,8 @@ public class Main {
         Signature.execute();
         Validation.execute();
         Revocation.execute();
+        Signature.execute();
         Validation.execute();
-
     }
 
 }
