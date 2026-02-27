@@ -40,7 +40,6 @@ public class Certificates {
             CertificateService certificateService = new CertificateService();
 
             X509Certificate root_certificate = certificateService.generateCertificate(
-                    certificateService,
                     rootPublicKey,
                     rootPrivateKey,
                     Constants.ROOT_SERIAL_NUMBER,
@@ -51,7 +50,6 @@ public class Certificates {
             CertificateIOService.saveCertificate(root_certificate, Constants.ROOT_CERTIFICATE_PATH);
 
             X509Certificate intermediary_certificate = certificateService.generateCertificate(
-                    certificateService,
                     intermediaryPublicKey,
                     rootPrivateKey,
                     Constants.INTERMEDIARY_SERIAL_NUMBER,
@@ -62,7 +60,6 @@ public class Certificates {
             CertificateIOService.saveCertificate(intermediary_certificate, Constants.INTERMEDIARY_CERTIFICATE_PATH);
 
             X509Certificate user_certificate = certificateService.generateCertificate(
-                    certificateService,
                     userPublicKey,
                     intermediaryPrivateKey,
                     Constants.USER_SERIAL_NUMBER,

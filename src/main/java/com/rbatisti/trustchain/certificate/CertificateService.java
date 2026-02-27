@@ -1,7 +1,6 @@
 package com.rbatisti.trustchain.certificate;
 
 import com.rbatisti.trustchain.Constants;
-import com.rbatisti.trustchain.core.CryptoUtils;
 import org.bouncycastle.asn1.*;
 import org.bouncycastle.asn1.x500.X500Name;
 import org.bouncycastle.asn1.x509.*;
@@ -36,7 +35,6 @@ import java.util.Date;
 public class CertificateService {
 
     public X509Certificate generateCertificate(
-            CertificateService certificateService,
             PublicKey publicKey,
             PrivateKey caPrivateKey,
             int serialNumber,
