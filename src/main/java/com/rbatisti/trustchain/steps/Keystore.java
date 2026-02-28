@@ -3,7 +3,7 @@ package com.rbatisti.trustchain.steps;
 import com.rbatisti.trustchain.Constants;
 import com.rbatisti.trustchain.certificate.CertificateIOService;
 import com.rbatisti.trustchain.key.KeyIOService;
-import com.rbatisti.trustchain.keystore.KeystoreService;
+import com.rbatisti.trustchain.keystore.KeyStoreFactory;
 
 import java.io.IOException;
 import java.security.GeneralSecurityException;
@@ -20,7 +20,7 @@ public class Keystore {
 
             X509Certificate rootCertificate = CertificateIOService.readCertificate(Constants.ROOT_CERTIFICATE_PATH);
 
-            KeystoreService.generatePkcs12(
+            KeyStoreFactory.generatePkcs12(
                     rootPrivateKey,
                     rootCertificate,
                     Constants.ROOT_PKCS12_PATH,
@@ -35,7 +35,7 @@ public class Keystore {
 
             X509Certificate intermediaryCertificate = CertificateIOService.readCertificate(Constants.INTERMEDIARY_CERTIFICATE_PATH);
 
-            KeystoreService.generatePkcs12(
+            KeyStoreFactory.generatePkcs12(
                     intermediaryPrivateKey,
                     intermediaryCertificate,
                     Constants.INTERMEDIARY_PKCS12_PATH,
@@ -50,7 +50,7 @@ public class Keystore {
 
             X509Certificate userCertificate = CertificateIOService.readCertificate(Constants.USER_CERTIFICATE_PATH);
 
-            KeystoreService.generatePkcs12(
+            KeyStoreFactory.generatePkcs12(
                     userPrivateKey,
                     userCertificate,
                     Constants.USER_PKCS12_PATH,

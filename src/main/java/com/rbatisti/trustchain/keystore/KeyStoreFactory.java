@@ -7,7 +7,7 @@ import java.security.KeyStore;
 import java.security.PrivateKey;
 import java.security.cert.X509Certificate;
 
-public class KeystoreService {
+public class KeyStoreFactory {
     public static void generatePkcs12(
             PrivateKey privateKey,
             X509Certificate certificate,
