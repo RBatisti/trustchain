@@ -1,8 +1,7 @@
 package com.rbatisti.trustchain.steps;
 
 import com.rbatisti.trustchain.Constants;
-import com.rbatisti.trustchain.certificate.CertificateIOService;
-import com.rbatisti.trustchain.key.KeyIOService;
+import com.rbatisti.trustchain.keystore.KeyStoreService;
 import com.rbatisti.trustchain.signature.SignatureService;
 import org.bouncycastle.cms.CMSSignedData;
 
@@ -14,12 +13,11 @@ public class Signature {
     public static void execute() {
         try {
 
+            KeyStoreService keyStoreService = new KeyStoreService(Constants.USER_PASSWORD);
+            keyStoreService.open(Constants.USER_PKCS12_PATH);
 
-            X509Certificate userCertificate = CertificateIOService.readCertificate(Constants.USER_CERTIFICATE_PATH);
-
-            PrivateKey userPrivateKey = KeyIOService.readPrivateKey(
-                    Constants.USER_PRIVATE_KEY_PATH
-            );
+            X509Certificate userCertificate = keyStoreService.getCertificate();
+            PrivateKey userPrivateKey = keyStoreService.getKey();
 
             SignatureService signatureService = new SignatureService(userCertificate, userPrivateKey);
             CMSSignedData signedData = signatureService.sign(Constants.HASH_PATH);
