@@ -4,6 +4,7 @@ import com.rbatisti.trustchain.Constants;
 import com.rbatisti.trustchain.certificate.CertificateIOService;
 import com.rbatisti.trustchain.revocation.RevocationIOService;
 import com.rbatisti.trustchain.signature.SignatureIOService;
+import com.rbatisti.trustchain.validation.ValidationResult;
 import com.rbatisti.trustchain.validation.ValidationService;
 import org.bouncycastle.cms.CMSSignedData;
 
@@ -18,7 +19,7 @@ public class Validation {
             X509CRL crl = RevocationIOService.readCRL(Constants.CRL_PATH);
 
             ValidationService validationService = new ValidationService();
-            if (validationService.verifySign(certificate, signedData, crl)) {
+            if (validationService.verifySign(certificate, signedData, crl) == ValidationResult.VALID) {
                 System.out.println("✅ valid signature");
             } else{
                 System.out.println("❌ invalid signature");
