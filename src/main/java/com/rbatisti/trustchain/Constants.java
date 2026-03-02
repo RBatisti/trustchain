@@ -15,6 +15,7 @@ public class Constants {
     public static final int ROOT_KEY_SIZE = 521;
 
     public static final int CERTIFICATE_VALIDITY = 365;
+    public static final int CRL_VALIDITY = 7;
 
     public static final String ARTIFACTS_PATH =
             "src/main/resources/artifacts/";
