@@ -2,6 +2,7 @@ package com.rbatisti.trustchain.steps;
 
 import com.rbatisti.trustchain.Constants;
 import com.rbatisti.trustchain.keystore.KeyStoreService;
+import com.rbatisti.trustchain.signature.SignatureIOService;
 import com.rbatisti.trustchain.signature.SignatureService;
 import org.bouncycastle.cms.CMSSignedData;
 
@@ -20,13 +21,10 @@ public class Signature {
             PrivateKey userPrivateKey = keyStoreService.getKey();
 
             SignatureService signatureService = new SignatureService(userCertificate, userPrivateKey);
-            CMSSignedData signedData = signatureService.sign(Constants.HASH_PATH);
+            CMSSignedData signedData = signatureService.sign(Constants.HASH_PATH, true);
 
             try {
-                signatureService.writeSignature(
-                        new FileOutputStream(Constants.SIGNATURE_PATH),
-                        signedData
-                );
+                SignatureIOService.saveSignature(signedData, Constants.SIGNATURE_PATH);
             } catch (IOException e) {
                 throw new RuntimeException(e);
             }
