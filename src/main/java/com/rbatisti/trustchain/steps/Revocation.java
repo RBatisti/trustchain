@@ -1,17 +1,17 @@
 package com.rbatisti.trustchain.steps;
 
 import com.rbatisti.trustchain.Constants;
-import com.rbatisti.trustchain.certificate.CertificateIOService;
+import com.rbatisti.trustchain.certificate.CertificateRepository;
 import com.rbatisti.trustchain.key.KeyIOService;
 import com.rbatisti.trustchain.revocation.RevocationIOService;
 import com.rbatisti.trustchain.revocation.RevocationService;
 
+import javax.security.auth.x500.X500Principal;
 import java.math.BigInteger;
 import java.security.PrivateKey;
 import java.security.cert.X509CRL;
 import java.security.cert.X509CRLEntry;
 import java.security.cert.X509Certificate;
-import java.text.Bidi;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
@@ -19,12 +19,14 @@ import java.util.Set;
 public class Revocation {
     public static void execute() {
         try {
+            CertificateRepository certificateRepository = CertificateRepository.getInstance();
+
             PrivateKey intermediaryPrivateKey = KeyIOService.readPrivateKey(
                     Constants.INTERMEDIARY_PRIVATE_KEY_PATH
             );
 
-            X509Certificate intermediaryCertificate = CertificateIOService.readCertificate(
-                    Constants.INTERMEDIARY_CERTIFICATE_PATH
+            X509Certificate intermediaryCertificate = certificateRepository.getCertificate(
+                    new X500Principal(Constants.INTERMEDIARY_NAME)
             );
 
             X509CRL crl = RevocationIOService.readCRL(Constants.CRL_PATH);

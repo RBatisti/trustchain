@@ -40,13 +40,6 @@ public class Constants {
     public static final String ROOT_PRIVATE_KEY_PATH =
             ARTIFACTS_PATH + "keys/root_private_key.pem";
 
-    public static final String USER_CERTIFICATE_PATH =
-            ARTIFACTS_PATH + "certificates/user_certificate.pem";
-    public static final String INTERMEDIARY_CERTIFICATE_PATH =
-            ARTIFACTS_PATH + "certificates/intermediary_certificate.pem";
-    public static final String ROOT_CERTIFICATE_PATH =
-            ARTIFACTS_PATH + "certificates/root_certificate.pem";
-
     public static final String USER_PKCS12_PATH =
             ARTIFACTS_PATH + "keystore/user_repository.p12";
     public static final String INTERMEDIARY_PKCS12_PATH =

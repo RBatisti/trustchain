@@ -1,10 +1,11 @@
 package com.rbatisti.trustchain.steps;
 
 import com.rbatisti.trustchain.Constants;
-import com.rbatisti.trustchain.certificate.CertificateIOService;
+import com.rbatisti.trustchain.certificate.CertificateRepository;
 import com.rbatisti.trustchain.key.KeyIOService;
 import com.rbatisti.trustchain.keystore.KeyStoreFactory;
 
+import javax.security.auth.x500.X500Principal;
 import java.io.IOException;
 import java.security.GeneralSecurityException;
 import java.security.PrivateKey;
@@ -13,12 +14,14 @@ import java.security.cert.X509Certificate;
 public class Keystore {
     public static void execute() {
         try {
+            CertificateRepository certificateRepository = CertificateRepository.getInstance();
+
             // root
             PrivateKey rootPrivateKey = KeyIOService.readPrivateKey(
                     Constants.ROOT_PRIVATE_KEY_PATH
             );
 
-            X509Certificate rootCertificate = CertificateIOService.readCertificate(Constants.ROOT_CERTIFICATE_PATH);
+            X509Certificate rootCertificate = certificateRepository.getCertificate(new X500Principal(Constants.ROOT_NAME));
 
             KeyStoreFactory.generatePkcs12(
                     rootPrivateKey,
@@ -33,7 +36,7 @@ public class Keystore {
                     Constants.INTERMEDIARY_PRIVATE_KEY_PATH
             );
 
-            X509Certificate intermediaryCertificate = CertificateIOService.readCertificate(Constants.INTERMEDIARY_CERTIFICATE_PATH);
+            X509Certificate intermediaryCertificate = certificateRepository.getCertificate(new X500Principal(Constants.INTERMEDIARY_NAME));
 
             KeyStoreFactory.generatePkcs12(
                     intermediaryPrivateKey,
@@ -48,7 +51,7 @@ public class Keystore {
                     Constants.USER_PRIVATE_KEY_PATH
             );
 
-            X509Certificate userCertificate = CertificateIOService.readCertificate(Constants.USER_CERTIFICATE_PATH);
+            X509Certificate userCertificate = certificateRepository.getCertificate(new X500Principal(Constants.USER_NAME));
 
             KeyStoreFactory.generatePkcs12(
                     userPrivateKey,

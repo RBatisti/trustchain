@@ -1,5 +1,6 @@
 package com.rbatisti.trustchain.validation;
 
+import com.rbatisti.trustchain.certificate.CertificateRepository;
 import org.bouncycastle.asn1.ASN1Encodable;
 import org.bouncycastle.asn1.cms.Attribute;
 import org.bouncycastle.asn1.cms.AttributeTable;
@@ -61,6 +62,12 @@ public class ValidationService {
         // Ensure the provided CRL was up to date at the time of signing
         if (dateSigned.after(crl.getNextUpdate())) {
             return ValidationResult.CRL_EXPIRED_AT_SIGNING_TIME;
+        }
+
+        // Check certificate chain
+        CertificateRepository certificateRepository = CertificateRepository.getInstance();
+        if (!certificateRepository.isTrustedAnchor(certificate)) {
+            return ValidationResult.CERTIFICATE_CHAIN_INVALID;
         }
 
         // Check if the certificate was revoked prior to or during the signing process

@@ -1,8 +1,8 @@
 package com.rbatisti.trustchain.steps;
 
 import com.rbatisti.trustchain.Constants;
-import com.rbatisti.trustchain.certificate.CertificateIOService;
 import com.rbatisti.trustchain.certificate.CertificateProfile;
+import com.rbatisti.trustchain.certificate.CertificateRepository;
 import com.rbatisti.trustchain.certificate.CertificateService;
 import com.rbatisti.trustchain.key.KeyIOService;
 
@@ -39,6 +39,7 @@ public class Certificates {
             /// Talvez deixar o certificateService como static
             // create and save the certificates
             CertificateService certificateService = new CertificateService();
+            CertificateRepository certificateRepository = CertificateRepository.getInstance();
 
             X509Certificate root_certificate = certificateService.generateCertificate(
                     CertificateProfile.ROOT_CA,
@@ -49,7 +50,7 @@ public class Certificates {
                     Constants.ROOT_NAME,
                     Constants.CERTIFICATE_VALIDITY
             );
-            CertificateIOService.saveCertificate(root_certificate, Constants.ROOT_CERTIFICATE_PATH);
+            certificateRepository.addCertificate(root_certificate);
 
             X509Certificate intermediary_certificate = certificateService.generateCertificate(
                     CertificateProfile.INTERMEDIARY_CA,
@@ -60,7 +61,7 @@ public class Certificates {
                     Constants.ROOT_NAME,
                     Constants.CERTIFICATE_VALIDITY
             );
-            CertificateIOService.saveCertificate(intermediary_certificate, Constants.INTERMEDIARY_CERTIFICATE_PATH);
+            certificateRepository.addCertificate(intermediary_certificate);
 
             X509Certificate user_certificate = certificateService.generateCertificate(
                     CertificateProfile.END_ENTITY,
@@ -71,7 +72,7 @@ public class Certificates {
                     Constants.INTERMEDIARY_NAME,
                     Constants.CERTIFICATE_VALIDITY
             );
-            CertificateIOService.saveCertificate(user_certificate, Constants.USER_CERTIFICATE_PATH);
+            certificateRepository.addCertificate(user_certificate);
 
 
         } catch (IOException | GeneralSecurityException e) {
