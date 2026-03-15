@@ -52,7 +52,7 @@ public class CertificateRepository {
      * @param certificate The starting certificate to validate.
      * @return True if the chain reaches a trusted root, false otherwise.
      */
-    public boolean isTrustedAnchor(X509Certificate certificate) {
+    public boolean isTrusted(X509Certificate certificate) {
         if (certificate == null) {
             return false;
         }

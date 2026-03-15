@@ -66,7 +66,7 @@ public class ValidationService {
 
         // Check certificate chain
         CertificateRepository certificateRepository = CertificateRepository.getInstance();
-        if (!certificateRepository.isTrustedAnchor(certificate)) {
+        if (!certificateRepository.isTrusted(certificate)) {
             return ValidationResult.CERTIFICATE_CHAIN_INVALID;
         }
 
