@@ -44,7 +44,7 @@ public class KeyStoreService {
      * Opens and loads the KeyStore from the specified file path.
      * Automatically discovers and sets the alias if only one private key entry is found.
      *
-     * @param caminhoRepositorio caminho do PKCS#12.
+     * @param path path of PKCS#12.
      */
     public void open(String path) throws KeyStoreException, IOException, NoSuchAlgorithmException, CertificateException {
         try (FileInputStream inputStream = new FileInputStream(path)) {
