@@ -90,4 +90,11 @@ public class CertificateRepository {
 
         return false;
     }
+
+    /**
+     * Removes all certificates stored in the repository.
+     */
+    public void reset() {
+        this.repository.clear();
+    }
 }
