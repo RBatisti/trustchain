@@ -18,6 +18,8 @@ import java.security.spec.X509EncodedKeySpec;
  * </p>
  */
 public class KeyIOService {
+    private static final String PRIVATE_KEY_DESCRIPTION = "PRIVATE KEY";
+    public static final String PUBLIC_KEY_DESCRIPTION = "PUBLIC KEY";
 
     /**
      * Returns a {@link KeyFactory} instance configured with {@link Constants#KEY_ALGORITHM}.
@@ -41,9 +43,9 @@ public class KeyIOService {
     public static void save(Key key, String path) throws IOException {
         String type;
         if (key instanceof PrivateKey) {
-            type = "PRIVATE KEY";
+            type = PRIVATE_KEY_DESCRIPTION;
         } else if (key instanceof PublicKey) {
-            type = "PUBLIC KEY";
+            type = PUBLIC_KEY_DESCRIPTION;
         } else {
             throw new IllegalArgumentException("Key not supported");
         }
@@ -55,7 +57,6 @@ public class KeyIOService {
 
         CryptoUtils.saveFile(type, encoded, path);
     }
-
 
     /**
      * Reads a private key from disk.
@@ -73,7 +74,6 @@ public class KeyIOService {
 
         return factory.generatePrivate(keySpec);
     }
-
 
     /**
      * Reads a public key from disk.
