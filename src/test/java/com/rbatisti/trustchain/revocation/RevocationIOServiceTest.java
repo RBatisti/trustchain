@@ -1,11 +1,10 @@
-package com.rbatisti.trustchain;
+package com.rbatisti.trustchain.revocation;
 
+import com.rbatisti.trustchain.Constants;
 import com.rbatisti.trustchain.certificate.CertificateProfile;
 import com.rbatisti.trustchain.certificate.CertificateService;
 import com.rbatisti.trustchain.core.CryptoUtils;
 import com.rbatisti.trustchain.key.KeyPairGeneratorService;
-import com.rbatisti.trustchain.revocation.RevocationIOService;
-import com.rbatisti.trustchain.revocation.RevocationService;
 import org.bouncycastle.jce.provider.BouncyCastleProvider;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
