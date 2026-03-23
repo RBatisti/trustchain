@@ -6,10 +6,7 @@ import org.bouncycastle.asn1.cms.Attribute;
 import org.bouncycastle.asn1.cms.AttributeTable;
 import org.bouncycastle.asn1.cms.CMSAttributes;
 import org.bouncycastle.asn1.cms.Time;
-import org.bouncycastle.cms.CMSException;
-import org.bouncycastle.cms.CMSSignedData;
-import org.bouncycastle.cms.SignerInformation;
-import org.bouncycastle.cms.SignerInformationVerifier;
+import org.bouncycastle.cms.*;
 import org.bouncycastle.cms.jcajce.JcaSimpleSignerInfoVerifierBuilder;
 import org.bouncycastle.operator.OperatorCreationException;
 
@@ -27,11 +24,14 @@ public class ValidationService {
      * @param signedData  The CMS signature package to be verified.
      * @param crl         The Certificate Revocation List to check for revoked serials.
      * @return A ValidationResult enum indicating success or the specific reason for failure.
-     * @throws CMSException              If parsing the CMS structure fails.
      * @throws OperatorCreationException If the cryptographic verifier cannot be built.
      */
     public ValidationResult verifySign(X509Certificate certificate, CMSSignedData signedData, X509CRL crl)
-            throws CMSException, OperatorCreationException {
+            throws OperatorCreationException {
+
+        if (!crl.getIssuerX500Principal().equals(certificate.getIssuerX500Principal())) {
+            return ValidationResult.CRL_ISSUER_MISMATCH;
+        }
 
         Collection<SignerInformation> signers = signedData.getSignerInfos().getSigners();
         if (signers.isEmpty()) {
@@ -41,8 +41,13 @@ public class ValidationService {
         SignerInformationVerifier verifier = new JcaSimpleSignerInfoVerifierBuilder().build(certificate);
         SignerInformation signerInformation = getInfo(signedData);
 
-        // Verify the cryptographic integrity of the signature against the public key
-        if (!signerInformation.verify(verifier)) {
+        try {
+            if (!signerInformation.verify(verifier)) {
+                return ValidationResult.INVALID_CRYPTOGRAPHIC_SIGNATURE;
+            }
+        } catch (CMSVerifierCertificateNotValidException e) {
+            return ValidationResult.CERTIFICATE_EXPIRED_OR_NOT_YET_VALID_AT_SIGNING;
+        } catch (CMSException e) {
             return ValidationResult.INVALID_CRYPTOGRAPHIC_SIGNATURE;
         }
 
