@@ -4,3 +4,4 @@ out
 .idea
 *.log
 *.class
+src/main/resources
