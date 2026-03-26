@@ -1,5 +1,5 @@
 *.pem
-/target/
+target
 out
 .idea
 *.log
