@@ -13,6 +13,11 @@
 
     <dependencies>
         <dependency>
+            <groupId>com.rbatisti</groupId>
+            <artifactId>trustchain-core</artifactId>
+        </dependency>
+        
+        <dependency>
             <groupId>org.bouncycastle</groupId>
             <artifactId>bcprov-jdk18on</artifactId>
         </dependency>

@@ -13,13 +13,27 @@
 
     <dependencies>
         <dependency>
-            <groupId>org.bouncycastle</groupId>
-            <artifactId>bcprov-jdk18on</artifactId>
+            <groupId>com.rbatisti</groupId>
+            <artifactId>trustchain-core</artifactId>
+            <version>${project.version}</version>
         </dependency>
 
         <dependency>
-            <groupId>org.bouncycastle</groupId>
-            <artifactId>bcpkix-jdk18on</artifactId>
+            <groupId>com.rbatisti</groupId>
+            <artifactId>trustchain-intermediary-ca</artifactId>
+            <version>${project.version}</version>
+        </dependency>
+
+        <dependency>
+            <groupId>com.rbatisti</groupId>
+            <artifactId>trustchain-revocation</artifactId>
+            <version>${project.version}</version>
+        </dependency>
+
+        <dependency>
+            <groupId>com.rbatisti</groupId>
+            <artifactId>trustchain-validation</artifactId>
+            <version>${project.version}</version>
         </dependency>
     </dependencies>
 
