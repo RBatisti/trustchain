@@ -1,0 +1,20 @@
+server:
+  port: 8083 # O Repositório vai rodar na porta 8083
+
+spring:
+  application:
+    name: trustchain-repository
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/repository_db
+    username: admin
+    password: trustchain_password
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update # O Spring vai criar as tabelas automaticamente para você
+    show-sql: true # Mostra as queries no console para facilitar o debug
+    properties:
+      hibernate:
+        format_sql: true
