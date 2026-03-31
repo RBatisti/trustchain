@@ -1,5 +1,5 @@
 server:
-  port: 8083 # O Repositório vai rodar na porta 8083
+  port: 8083
 
 spring:
   application:
@@ -13,8 +13,8 @@ spring:
 
   jpa:
     hibernate:
-      ddl-auto: update # O Spring vai criar as tabelas automaticamente para você
-    show-sql: true # Mostra as queries no console para facilitar o debug
+      ddl-auto: update # The Spring will to create automatically the tables
+    show-sql: true # Show the queries in console
     properties:
       hibernate:
         format_sql: true
