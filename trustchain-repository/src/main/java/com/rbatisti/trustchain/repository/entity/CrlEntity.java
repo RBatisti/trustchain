@@ -14,7 +14,7 @@ public class CrlEntity {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(name = "issuer_dn", nullable = false, length = 255)
+    @Column(name = "issuer_dn", unique = true, nullable = false)
     private String issuerDn;
 
     @Column(name = "crl_number", unique = true, nullable = false)
