@@ -8,6 +8,7 @@ import com.rbatisti.trustchain.repository.repository.CrlJpaRepository;
 import org.springframework.stereotype.Service;
 
 import java.time.Instant;
+import java.util.List;
 import java.util.Optional;
 
 @Service
@@ -57,6 +58,10 @@ public class RepositoryManagerService {
             return Optional.of(certificateRepository.save(cert));
         }
         return Optional.empty();
+    }
+
+    public List<CertificateEntity> getRevokedCertificatesByIssuer(String issuerDn) {
+        return certificateRepository.findRevokedByIssuerDn(issuerDn);
     }
 
     public Optional<CrlEntity> getLatestCrl(String issuerDn) {

@@ -6,6 +6,7 @@ import com.rbatisti.trustchain.repository.service.RepositoryManagerService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
 import java.util.Map;
 
 @RestController
@@ -54,5 +55,11 @@ public class RepositoryController {
         return service.revokeCertificate(serialNumber, reason)
                 .map(ResponseEntity::ok)
                 .orElse(ResponseEntity.notFound().build());
+    }
+
+    @GetMapping("/certificates/revoked")
+    public ResponseEntity<List<CertificateEntity>> fetchRevokedCertificates(@RequestParam String issuerDn) {
+        List<CertificateEntity> revokedList = service.getRevokedCertificatesByIssuer(issuerDn);
+        return ResponseEntity.ok(revokedList);
     }
 }
