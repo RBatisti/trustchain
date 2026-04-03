@@ -210,7 +210,7 @@ keys/
 
 ## Credentials
 
-All credentials are hardcoded for local development. Do not use these in any shared or public environment.
+All credentials are hardcoded for local development.
 
 | What | Value | Where |
 |---|---|---|
