@@ -114,7 +114,7 @@ class RootCACryptoServiceTest {
         // generate a CSR and sign it with the reloaded key — proves the private key loaded correctly
         KeyPair intermediaryKeys = KeyPairGeneratorService.generate(Constants.INTERMEDIARY_KEY_SIZE);
         CsrService csrService = new CsrService();
-        String csrPem = csrService.convertToPem(csrService.createCsr(Constants.INTERMEDIARY_NAME, intermediaryKeys));
+        String csrPem = csrService.toPem(csrService.createCsr(Constants.INTERMEDIARY_NAME, intermediaryKeys));
 
         RootCACryptoService.SignedCert signed = reloaded.signCsr(csrPem);
         signed.certificate().verify(reloaded.getRootCertificate().getPublicKey());
@@ -126,7 +126,7 @@ class RootCACryptoServiceTest {
 
         KeyPair intermediaryKeys = KeyPairGeneratorService.generate(Constants.INTERMEDIARY_KEY_SIZE);
         CsrService csrService = new CsrService();
-        String csrPem = csrService.convertToPem(csrService.createCsr(Constants.INTERMEDIARY_NAME, intermediaryKeys));
+        String csrPem = csrService.toPem(csrService.createCsr(Constants.INTERMEDIARY_NAME, intermediaryKeys));
 
         RootCACryptoService.SignedCert signed = service.signCsr(csrPem);
 
@@ -144,7 +144,7 @@ class RootCACryptoServiceTest {
 
         KeyPair intermediaryKeys = KeyPairGeneratorService.generate(Constants.INTERMEDIARY_KEY_SIZE);
         CsrService csrService = new CsrService();
-        String csrPem = csrService.convertToPem(csrService.createCsr(Constants.INTERMEDIARY_NAME, intermediaryKeys));
+        String csrPem = csrService.toPem(csrService.createCsr(Constants.INTERMEDIARY_NAME, intermediaryKeys));
 
         RootCACryptoService.SignedCert signed = service.signCsr(csrPem);
 
@@ -157,7 +157,7 @@ class RootCACryptoServiceTest {
         CsrService csrService = new CsrService();
 
         assertThatThrownBy(() -> {
-            String csrPem = csrService.convertToPem(csrService.createCsr(Constants.INTERMEDIARY_NAME, intermediaryKeys));
+            String csrPem = csrService.toPem(csrService.createCsr(Constants.INTERMEDIARY_NAME, intermediaryKeys));
             service.signCsr(csrPem);
         }).isInstanceOf(IllegalStateException.class)
           .hasMessageContaining("initialize()");
@@ -178,7 +178,7 @@ class RootCACryptoServiceTest {
 
         KeyPair intermediaryKeys = KeyPairGeneratorService.generate(Constants.INTERMEDIARY_KEY_SIZE);
         CsrService csrService = new CsrService();
-        String csrPem = csrService.convertToPem(csrService.createCsr(Constants.INTERMEDIARY_NAME, intermediaryKeys));
+        String csrPem = csrService.toPem(csrService.createCsr(Constants.INTERMEDIARY_NAME, intermediaryKeys));
 
         RootCACryptoService.SignedCert signed = service.signCsr(csrPem);
 
