@@ -4,7 +4,7 @@ services:
     container_name: trustchain-postgres-repo
     environment:
       POSTGRES_USER: admin
-      POSTGRES_PASSWORD: trustchain_password
+      POSTGRES_PASSWORD: password
       POSTGRES_DB: repository_db
     ports:
       - "5432:5432"

@@ -5,7 +5,7 @@ intermediary-ca:
   subject: "CN=INTERMEDIARY-CA"
   key-size: 4096
   keys-output-dir: ./keys/intermediary
-  keystore-password: intermediarypassword
+  keystore-password: password
 
 spring:
   application:

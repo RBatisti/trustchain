@@ -8,7 +8,7 @@ root-ca:
   intermediary-validity-days: 1825
   keys-output-dir: ./keys/root
   intermediary-ca-url: http://localhost:8081
-  keystore-password: yourpassword
+  keystore-password: password
 
 trustchain:
   repository:
