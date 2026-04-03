@@ -2,6 +2,7 @@ package com.rbatisti.trustchain.root.client;
 
 import com.rbatisti.trustchain.Constants;
 import com.rbatisti.trustchain.hash.HashService;
+import com.rbatisti.trustchain.utils.Utils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.http.*;
@@ -27,7 +28,7 @@ public class CertificatePublisherClient {
         String url = repositoryUrl + "/api/v1/repository/certificates";
 
         Map<String, Object> body = new HashMap<>();
-        body.put("serialNumber", Constants.toHexSerial(cert.getSerialNumber()));
+        body.put("serialNumber", Utils.toHexSerial(cert.getSerialNumber()));
         body.put("subjectDn", cert.getSubjectX500Principal().getName());
         body.put("issuerDn", cert.getIssuerX500Principal().getName());
         body.put("notBefore", cert.getNotBefore().toInstant().toString());
@@ -52,7 +53,7 @@ public class CertificatePublisherClient {
             if (response.getStatusCode().is2xxSuccessful()) {
                 log.info("Certificate published. Subject: {}, Serial: {}",
                         cert.getSubjectX500Principal().getName(),
-                        Constants.toHexSerial(cert.getSerialNumber()));
+                        Utils.toHexSerial(cert.getSerialNumber()));
             } else {
                 log.warn("Repository returned {} when publishing certificate", response.getStatusCode());
             }

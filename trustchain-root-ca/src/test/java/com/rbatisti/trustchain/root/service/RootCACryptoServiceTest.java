@@ -1,7 +1,6 @@
 package com.rbatisti.trustchain.root.service;
 
 import com.rbatisti.trustchain.Constants;
-import com.rbatisti.trustchain.certificate.CertificateProfile;
 import com.rbatisti.trustchain.certificate.CertificateService;
 import com.rbatisti.trustchain.crs.CsrService;
 import com.rbatisti.trustchain.key.KeyPairGeneratorService;
