@@ -5,3 +5,5 @@ out
 *.log
 *.class
 src/main/resources
+keys
+.pids
