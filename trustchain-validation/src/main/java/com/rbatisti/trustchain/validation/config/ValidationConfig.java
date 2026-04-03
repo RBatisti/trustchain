@@ -1,0 +1,24 @@
+package com.rbatisti.trustchain.validation.config;
+
+import com.rbatisti.trustchain.validation.service.ValidationService;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+import org.springframework.http.client.SimpleClientHttpRequestFactory;
+import org.springframework.web.client.RestTemplate;
+
+@Configuration
+public class ValidationConfig {
+
+    @Bean
+    public RestTemplate restTemplate() {
+        SimpleClientHttpRequestFactory factory = new SimpleClientHttpRequestFactory();
+        factory.setConnectTimeout(5_000);
+        factory.setReadTimeout(10_000);
+        return new RestTemplate(factory);
+    }
+
+    @Bean
+    public ValidationService validationService() {
+        return new ValidationService();
+    }
+}

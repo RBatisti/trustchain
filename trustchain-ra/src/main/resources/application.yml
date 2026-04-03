@@ -1,0 +1,10 @@
+server:
+  port: 8084
+
+spring:
+  application:
+    name: trustchain-ra
+
+trustchain:
+  intermediary.url: http://localhost:8081
+  repository.url: http://localhost:8082

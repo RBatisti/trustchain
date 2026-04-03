@@ -1,7 +1,9 @@
 *.pem
-/target/
+target
 out
 .idea
 *.log
 *.class
 src/main/resources
+keys
+.pids

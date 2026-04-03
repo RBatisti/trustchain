@@ -1,0 +1,15 @@
+server:
+  port: 8080
+
+root-ca:
+  subject: "CN=Root-CA"
+  key-size: 4096
+  validity-days: 3650
+  intermediary-validity-days: 1825
+  keys-output-dir: ./keys/root
+  intermediary-ca-url: http://localhost:8081
+  keystore-password: password
+
+trustchain:
+  repository:
+    url: http://localhost:8082
