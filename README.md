@@ -214,10 +214,10 @@ All credentials are hardcoded for local development. Do not use these in any sha
 
 | What | Value | Where |
 |---|---|---|
-| Root CA keystore password | `yourpassword` | `trustchain-root-ca/src/main/resources/application.yml` |
-| Intermediary CA keystore password | `intermediarypassword` | `trustchain-intermediary-ca/src/main/resources/application.yml` |
+| Root CA keystore password | `password` | `trustchain-root-ca/src/main/resources/application.yml` |
+| Intermediary CA keystore password | `password` | `trustchain-intermediary-ca/src/main/resources/application.yml` |
 | PostgreSQL user | `admin` | `docker-compose.yml` |
-| PostgreSQL password | `trustchain_password` | `docker-compose.yml` · `trustchain-repository/src/main/resources/application.yml` |
+| PostgreSQL password | `password` | `docker-compose.yml` · `trustchain-repository/src/main/resources/application.yml` |
 
 ---
 
