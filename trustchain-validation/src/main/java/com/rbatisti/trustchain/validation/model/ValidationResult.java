@@ -1,8 +1,5 @@
-package com.rbatisti.trustchain.validation;
+package com.rbatisti.trustchain.validation.model;
 
-/**
- * Represents the detailed outcome of a signature validation process.
- */
 public enum ValidationResult {
     VALID,
     NO_SIGNERS_FOUND,
@@ -10,7 +7,10 @@ public enum ValidationResult {
     MISSING_SIGNING_TIME,
     CERTIFICATE_EXPIRED_OR_NOT_YET_VALID_AT_SIGNING,
     CRL_ISSUER_MISMATCH,
+    CRL_SIGNATURE_INVALID,
     CRL_EXPIRED_AT_SIGNING_TIME,
     CERTIFICATE_REVOKED_BEFORE_SIGNING,
-    CERTIFICATE_CHAIN_INVALID
+    CERTIFICATE_CHAIN_INVALID,
+    CERTIFICATE_NOT_FOUND,
+    CRL_NOT_AVAILABLE
 }
