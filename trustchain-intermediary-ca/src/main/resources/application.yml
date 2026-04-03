@@ -1,0 +1,16 @@
+server:
+  port: 8081
+
+intermediary-ca:
+  subject: "CN=INTERMEDIARY-CA"
+  key-size: 4096
+  keys-output-dir: ./keys/intermediary
+  keystore-password: intermediarypassword
+
+spring:
+  application:
+    name: trustchain-intermediary-ca
+
+trustchain:
+  repository:
+    url: http://localhost:8082
