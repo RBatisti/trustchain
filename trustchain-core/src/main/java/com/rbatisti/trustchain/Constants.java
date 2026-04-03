@@ -10,6 +10,8 @@ public class Constants {
     public static final String CERTIFICATE_FORMAT = "X.509";
     public static final String REPOSITORY_FORMAT = "PKCS12";
 
+    public static final String CRL_DESCRIPTION = "X509 CRL";
+
     public static final int USER_KEY_SIZE = 256;
     public static final int INTERMEDIARY_KEY_SIZE = 384;
     public static final int ROOT_KEY_SIZE = 521;
@@ -53,10 +55,6 @@ public class Constants {
     public static final String CRL_PATH =
             ARTIFACTS_PATH + "crl/crl.pem";
 
-    public static final BigInteger ROOT_SERIAL_NUMBER = BigInteger.valueOf(1);
-    public static final BigInteger INTERMEDIARY_SERIAL_NUMBER = BigInteger.valueOf(2);
-    public static final BigInteger USER_SERIAL_NUMBER = BigInteger.valueOf(1234);
-
     public static final String ROOT_ALIAS = "ROOT-CA";
     public static final String INTERMEDIARY_ALIAS = "INTERMEDIARY-CA";
     public static final String USER_ALIAS = "USER-01";
@@ -65,14 +63,8 @@ public class Constants {
     public static final String INTERMEDIARY_NAME = "CN=" + INTERMEDIARY_ALIAS;
     public static final String USER_NAME = "CN=" + USER_ALIAS;
 
-    public static final char[] ROOT_PASSWORD =
-            String.valueOf(ROOT_SERIAL_NUMBER).toCharArray();
-
-    public static final char[] INTERMEDIARY_PASSWORD =
-            String.valueOf(INTERMEDIARY_SERIAL_NUMBER).toCharArray();
-
-    public static final char[] USER_PASSWORD =
-            String.valueOf(USER_SERIAL_NUMBER).toCharArray();
-
+    public static final BigInteger ROOT_SERIAL_NUMBER = BigInteger.ONE;
+    public static final BigInteger INTERMEDIARY_SERIAL_NUMBER = BigInteger.TWO;
+    public static final BigInteger USER_SERIAL_NUMBER = BigInteger.valueOf(3);
 }
 

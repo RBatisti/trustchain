@@ -1,4 +1,4 @@
-package com.rbatisti.trustchain.core;
+package com.rbatisti.trustchain.utils;
 
 import org.bouncycastle.util.io.pem.PemObject;
 import org.bouncycastle.util.io.pem.PemReader;
@@ -7,15 +7,15 @@ import org.bouncycastle.util.io.pem.PemWriter;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.OutputStreamWriter;
+import java.math.BigInteger;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 
-/**
- * Utility class for cryptographic file operations.
- * Handles reading and writing raw byte arrays and PEM-encoded objects using the Bouncy Castle API.
- */
-public class CryptoUtils {
+public class Utils {
+    public static String toHexSerial(BigInteger serial) {
+        return String.format("%032x", serial);
+    }
 
     /**
      * Saves raw byte content directly to a file system path.
