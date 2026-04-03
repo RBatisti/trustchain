@@ -36,11 +36,14 @@ public class CertificateEntity {
     @Column(name = "revocation_date")
     private Instant revocationDate;
 
-    @Column(name = "revocation_reason", length = 100)
-    private String revocationReason;
+    @Column(name = "revocation_reason")
+    private Integer revocationReason;
 
     @Column(name = "pem_data", columnDefinition = "TEXT", nullable = false)
     private String pemData;
+
+    @Column(name = "public_key_hash", length = 64)
+    private String publicKeyHash;
 
     public boolean isExpired() {
         return Instant.now().isAfter(this.notAfter);

@@ -17,7 +17,7 @@ public class CrlEntity {
     @Column(name = "issuer_dn", unique = true, nullable = false)
     private String issuerDn;
 
-    @Column(name = "crl_number", unique = true, nullable = false)
+    @Column(name = "crl_number", nullable = false)
     private Long crlNumber;
 
     @Column(name = "this_update", nullable = false)
